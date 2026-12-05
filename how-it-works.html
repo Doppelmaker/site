@@ -22,7 +22,7 @@
 </div></header>
 <section class="pagehead"><div class="wrap">
 <h1>How it works</h1>
-<p>What the phones measure, why it takes two of them and a turntable, and how a few thousand noisy measurements become a form you can print. No matrices required.</p>
+<p>What the phones measure, why it takes two of them and a turntable, and how thousands of noisy measurements and a digital body become a form you can print. No matrices required.</p>
 </div></section>
 
 <main class="wrap article">
@@ -30,10 +30,16 @@
 <li><a href="#problem">The problem</a></li>
 <li><a href="#sensors">What a phone can sense</a></li>
 <li><a href="#lidar">LiDAR, and why a Pro</a></li>
-<li><a href="#fusion">Why combine camera and LiDAR</a></li>
+<li><a href="#outlines">Outlines</a></li>
 <li><a href="#views">Why two views at right angles</a></li>
 <li><a href="#turntable">Why a turntable</a></li>
 <li><a href="#motion">Blur, sway and breathing</a></li>
+<li><a href="#model">A body model</a></li>
+<li><a href="#fit">Fitting the model</a></li>
+<li><a href="#pad">The pad</a></li>
+<li><a href="#symmetry">Symmetric, except the bust</a></li>
+<li><a href="#check">Checking the fit by eye</a></li>
+<li><a href="#form">From body to dress form</a></li>
 <li><a href="#pipeline">The pipeline, step by step</a></li>
 <li><a href="#checks">Knowing it worked</a></li>
 </ol></nav>
@@ -56,6 +62,7 @@
 <li><b>The LiDAR scanner</b> measures distance directly, as a small depth image of 256 × 192 points, 60 times a second.</li>
 <li><b>Motion sensors and ARKit.</b> An accelerometer and gyroscope, combined by Apple's ARKit with the camera, tell the phone where it is and which way is down. In our rig the phones don't move, so this mostly gives us gravity, and a warning if a phone gets bumped.</li>
 </ul>
+<p>And on the Mac, Apple's <b>Vision</b> framework looks at every colour frame and marks where it thinks the head, shoulders, elbows, wrists and hips are, and draws its own outline of the person. It is quick and often a few centimetres off, so Doppelmaker uses it as a hint, never as a measurement.</p>
 <p>Each is good at something the others are bad at. The rest of this page is about playing them off against each other.</p>
 
 <h2 id="lidar">LiDAR, and why a Pro</h2>
@@ -64,12 +71,12 @@
 <p>Only the Pro iPhones (12 Pro and later) have LiDAR, which is why <b>Doppelmaker Scanner requires an iPhone Pro</b>. Without it, there is no depth to start from.</p>
 <p>LiDAR has three weaknesses, and the rest of the pipeline is designed around them:</p>
 <ul>
-<li><b>Low resolution.</b> 256 × 192 points is about 50,000 measurements per frame, against nearly 3 million pixels in a camera image.</li>
+<li><b>Low resolution, filled in.</b> The scanner measures a grid of a few hundred spots; the phone fills the 256 × 192 depth image in between, guided by the colour picture. Where the colour of the body and the wall behind are alike, the filled-in depth smears across the edge.</li>
 <li><b>Blurry edges.</b> At the edge of the body, a single LiDAR point straddles the person and the wall behind, and gets a distance somewhere in between ("flying pixels").</li>
 <li><b>Small biases.</b> Infrared light goes slightly into skin before it reflects, so skin can read a millimetre or two further away than it is, and each phone's distance scale can be off by a fraction of a percent. Averaging a thousand frames doesn't fix that: it's the same error every time.</li>
 </ul>
 
-<h2 id="fusion">Why combine camera and LiDAR</h2>
+<h2 id="outlines">Outlines: the sharpest thing a camera gives</h2>
 <p>The camera is LiDAR's opposite: sharp but flat. In a camera image, the edge of the body is crisp. At a metre away, one pixel covers about a millimetre and a half (in the frames the phones record), so the camera knows exactly where their outline is, <em>sideways</em>. What it can't say is how far away that edge is.</p>
 <p>An outline still says something precise about the 3D shape. Think of the line from the camera through one point of their outline, out into the room. That line just grazes their body: it touches them somewhere along its length and never goes inside. Every outline point gives one of these tangent lines, and together they fence the body in from that camera's direction.</p>
 <figure class="fig">
@@ -88,15 +95,10 @@
 </svg>
 <figcaption>Seen from above. Each camera's outline gives lines that just touch the body. With two cameras at right angles, the lines fence it in on four sides; as they turn, many more.</figcaption>
 </figure>
-<p>So Doppelmaker uses each sensor for what it's good at:</p>
-<ul>
-<li><b>LiDAR</b> provides the whole surface, with true scale, everywhere: including concave places like under the bust or the small of the back, which never show up on an outline.</li>
-<li><b>The outlines</b> pin the surface exactly where they touch it. Wherever the LiDAR surface pokes out past an outline, or falls short of it, the outline wins.</li>
-<li><b>And the two check each other.</b> Where they overlap, the difference between them shows each phone's LiDAR bias. Doppelmaker estimates that bias and removes it everywhere, including in the concave places the outlines can't see.</li>
-</ul>
+<p>So the outlines carry the precise information, and the LiDAR fills in what outlines can never show: true scale, and the hollows, like under the bust or the small of the back, that never appear on an outline.</p>
 <figure class="fig"><img src="/img/shots/outline.webp" width="540" height="720" alt="A camera frame of the simulated subject with their outline in green and the search band in red" style="max-height:320px">
-<figcaption>One frame from a phone (simulated). Green: the outline Doppelmaker traced, to a fraction of a pixel. Red: the band where it was allowed to look, worked out from the LiDAR shape, so a person or pet walking past behind them can't be mistaken for their edge.</figcaption></figure>
-<div class="aside"><p>In our simulations, with LiDAR biases of the size real phones have, LiDAR alone measured the bust, underbust and waist 11 to 13 mm short. Adding the outlines brought all three within 2 mm.</p></div>
+<figcaption>One frame from a phone (simulated). Green: the outline Doppelmaker traced, to a fraction of a pixel. The outline is where the picture differs from the empty room; anything the LiDAR puts well behind the subject is ruled out, so a person or pet walking past can't be mistaken for their edge. Where skin or clothing matches the wall behind, the phone's own person mask and the LiDAR together fill the gap.</figcaption></figure>
+<p>Outlines are not perfect: hair, a loose shirt hem or a hand brushing the hip all become part of them for a moment. Studio's <b>Scan check</b> shows every frame from every phone with its outline, the phone's person mask, the LiDAR and Vision's points on top, so you can step through a scan and see exactly where each one held and where it slipped.</p>
 
 <h2 id="views">Why two views at right angles</h2>
 <p>A single camera measures well across its picture and poorly along its line of sight. Move something sideways and it moves in the picture; move it toward the camera and it barely changes. LiDAR has the opposite problem: it measures distance along its line of sight well and blurs things sideways.</p>
@@ -116,7 +118,7 @@
 </svg>
 <figcaption>Each phone is unsure along its own line of sight (long ellipses). At right angles, the uncertainties cross, and only the small middle is left.</figcaption>
 </figure>
-<p>Right angles help with motion too. If the subject sways forward and back, phone A sees that as a small change in distance, which is hard to measure. Phone B sees the same sway as their outline sliding sideways across its picture, which is easy. Phone B is also mounted higher, looking down, so it sees the tops of the shoulders that phone A, at navel height, can't.</p>
+<p>Right angles help with motion too. If the subject sways forward and back, phone A sees that as a small change in distance, which is hard to measure. Phone B sees the same sway as their outline sliding sideways across its picture, which is easy. Phone B is also mounted higher, looking down, so it sees the tops of the shoulders that phone A, at navel height, can't. A third phone, if you have one, adds two more directions.</p>
 
 <h2 id="turntable">Why a turntable</h2>
 <p>The usual way to scan a person is to walk around them with a phone. That has two problems. The phone has to work out where it is as it moves, and small errors in that add up over a minute, so the far side of the body ends up a few millimetres off from the near side. And the person sways while the camera is behind them, with nothing to notice it.</p>
@@ -129,26 +131,98 @@
 <p>For an outline, blur matters because the edge stops being a sharp step and becomes a ramp, so where exactly is the edge? Doppelmaker puts it halfway up the ramp, which is right for a symmetric smear, but the wider the ramp, the less certain that is.</p>
 <p>Some numbers. A turntable doing one turn in 22 seconds, as a motorised one might, moves the side of a waist (15 cm from the centre) at about 4.3 cm per second. In a 1/100 s exposure that is 0.4 mm of smear: under half a pixel. A phone swung around someone by hand easily moves its view at half a metre per second at the body, which is 5 mm of smear in the same exposure. A steady turntable and fixed phones are much kinder to edges. The phones also lock their exposure during a scan, so brightness doesn't change from frame to frame.</p>
 <h3>Sway</h3>
-<p>Nobody stands perfectly still. Doppelmaker cuts the recording into short slices of time and, for each slice, works out exactly how they were standing: how far they had turned, and how they had leaned. It does this with a method called <b>ICP</b> (iterative closest point): take the LiDAR points from this moment, pair each one with the nearest point on the shape built so far, find the small turn and shift that best lines up the pairs, and repeat until nothing moves. Once every slice is lined up, everything is combined as if they had stood perfectly still.</p>
+<p>Nobody stands perfectly still. Doppelmaker first follows the turn: it cuts the recording into short slices of time and, for each slice, works out how far the subject had turned and how they had leaned. It does this with a method called <b>ICP</b> (iterative closest point): take the LiDAR points from this moment, pair each one with the nearest point on the shape seen so far, find the small turn and shift that best lines up the pairs, and repeat until nothing moves.</p>
+<p>That handles the body as a whole. Arms drift, the head turns and the shoulders shrug on their own, and no single turn and shift can line those up. That is the main reason Doppelmaker fits a body model (below): the model has a skeleton, so it can be posed differently at every moment while keeping one shape.</p>
 <h3>Breathing</h3>
-<p>Breathing changes the chest's girth by a centimetre or more. That can't be lined up away: the shape itself changes. Doppelmaker measures how much the chest moved during the scan, averages over the breaths, and warns if the breathing was deep enough to matter. For the scan itself, gentle, even breathing is best.</p>
+<p>Breathing changes the chest's girth by a centimetre or more. That can't be posed away: the shape itself changes. The body model keeps one shape for the whole scan, so it settles in the middle of the breaths. For the scan itself, gentle, even breathing is best.</p>
+
+<h2 id="model">A body model, not a point cloud</h2>
+<p>The obvious way to turn depth into a shape is to pile up every LiDAR point from every frame and wrap a surface around them. Doppelmaker did that for a long time. On real people it went wrong in ways no amount of tuning fixed: smeared edges left thin false surfaces inside the body, a moving arm left a ghost of itself in three places, and a beard read as a second face a couple of centimetres in front of the first.</p>
+<p>So now Doppelmaker starts from a <b>body model</b>: a digital person who can take any human shape. It uses <b>Anny</b>, an open-source model (from NAVER LABS, Apache 2.0, built on MakeHuman's openly licensed bodies). Anny is a closed surface of about 14,000 points over a skeleton, with a handful of overall controls (height, weight, muscle, proportions, age, sex) and a few dozen local ones (the bust, the belly, the hips, the shoulders, the upper arms and so on). Every setting gives a believable body, and every body is closed and smooth, with arms that join the shoulders properly.</p>
+<figure class="fig"><img src="/img/fig/people.webp" width="1400" height="760" alt="Four bodies made by the same model with different settings: a small and a large woman, a small and a large man, shown as plain grey figures" style="max-height:340px">
+<figcaption>One model, four settings: a small and a large woman, a small and a large man. These are made-up bodies, not anyone's scan.</figcaption></figure>
+
+<h2 id="fit">Fitting the model to the scan</h2>
+<p>Fitting means finding the settings, and the pose, that make the model agree with everything the phones saw. Doppelmaker looks for:</p>
+<ul>
+<li><b>One shape for the whole scan.</b> The subject's body doesn't change while they turn, so neither do the shape settings.</li>
+<li><b>A pose for every moment.</b> Every quarter-second or so gets its own pose: how they had turned and leaned, and where each arm, the head and the shoulders were. Small changes from one moment to the next are cheap; big jumps are expensive.</li>
+</ul>
+<p>Then it adjusts all of that, a little at a time, until the model, posed for each moment and seen through each phone, matches that phone's picture at that moment:</p>
+<ul>
+<li><b>Outlines, both ways.</b> Nothing of the model may stick out past the outline, and every point of the outline should have the model's edge on it.</li>
+<li><b>Depth.</b> The LiDAR points should lie on the model's surface. Points from the smeared edges are left out.</li>
+<li><b>Vision's joints</b> start the pose off in the right place and keep it from wandering, with only a light pull after that, since they're only hints.</li>
+</ul>
+<p>Measurements that disagree with everything else (a hand passing in front, a hair tie, a frame where the outline slipped) get less and less say as the fit settles, until they're ignored. The result is <b>bAnny</b>: the best Anny for this person.</p>
+
+<h2 id="pad">The pad: what the model can't express</h2>
+<p>A body model only makes the shapes it was built from. Real bodies have details it can't reach: a rib that sits a little proud, a particular curve of the back, a fuller hip on one side. So on top of bAnny, Doppelmaker adds a thin <b>pad</b>: at each point of the surface, a small distance in or out, along the surface.</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 560 250" role="img" aria-label="A cross-section: the model's surface as a smooth curve, with measured points scattered around it. Where many points agree, the padded surface moves out to them; where only a few points were seen, it stays on the model.">
+  <path d="M30 170 C 120 110, 200 95, 280 100 S 440 120, 530 175" fill="none" stroke="#9aa39f" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path d="M30 170 C 120 110, 190 70, 280 78 S 400 116, 440 122 S 500 150, 530 175" fill="none" stroke="#2f7d6a" stroke-width="3.5"/>
+  <g fill="#3a64a8">
+    <circle cx="200" cy="80" r="3"/><circle cx="215" cy="74" r="3"/><circle cx="230" cy="78" r="3"/><circle cx="245" cy="73" r="3"/><circle cx="260" cy="79" r="3"/><circle cx="275" cy="75" r="3"/><circle cx="290" cy="81" r="3"/><circle cx="305" cy="77" r="3"/><circle cx="322" cy="86" r="3"/><circle cx="208" cy="86" r="3"/><circle cx="252" cy="70" r="3"/><circle cx="283" cy="72" r="3"/><circle cx="315" cy="80" r="3"/>
+    <circle cx="470" cy="118" r="3"/><circle cx="455" cy="150" r="3"/>
+  </g>
+  <text class="lbl" x="44" y="210">model (bAnny)</text><line x1="40" y1="205" x2="30" y2="205" stroke="#9aa39f" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text class="lbl" x="210" y="210">padded (dAnny)</text><line x1="180" y1="205" x2="204" y2="205" stroke="#2f7d6a" stroke-width="3.5"/>
+  <text class="lbl" x="380" y="210">measured points</text><circle cx="368" cy="205" r="3.5" fill="#3a64a8"/>
+  <text x="200" y="48">many views agree: the pad moves out</text>
+  <text x="400" y="78">two stray points:</text><text x="400" y="94">the pad stays put</text>
+</svg>
+<figcaption>A slice through the surface. The pad moves the model only where many moments and many views agree, and only in smooth shapes; one-off points are ignored.</figcaption>
+</figure>
+<p>The pad has rules that keep it honest:</p>
+<ul>
+<li>It only moves where <b>many moments agree</b>. Each point of the surface collects what every frame said about it; a lone frame can't drag it anywhere.</li>
+<li>It can only make <b>smooth</b> changes, and never one the model could have made with its own controls, so the pad and the fit don't fight over the same thing.</li>
+<li>How much detail it may use is chosen by a test: fit the pad to two-thirds of the moments and check how well it predicts the other third. More detail than the scan can back up stops helping, and that is where it stops.</li>
+<li>It's capped at a few centimetres, and it fades out where the phones saw a place only a few times.</li>
+</ul>
+<p>bAnny with its pad is <b>dAnny</b>, and dAnny is what the dress form is made from.</p>
+
+<h2 id="symmetry">Symmetric, except the bust</h2>
+<p>No one stands perfectly straight: one shoulder sits a little higher, the head tips, the weight goes onto one hip. A dress form that copied the moment would copy the slouch. So before the form is built, Doppelmaker makes the body symmetric: left and right arm angles averaged, any lean or twist taken out, the left and right shape controls averaged, and the pad averaged with its mirror image.</p>
+<p>Everywhere except the bust. Busts are often not the same on both sides, and a form that shows that is worth a great deal to whoever is fitting clothes to it. So within about 9 cm of each bust point the pad keeps what was measured, fading to symmetric by 14 cm.</p>
+<figure class="fig"><img src="/img/fig/symmetry.webp" width="1280" height="640" alt="A plain grey figure with the bust area shaded orange, the shading fading out at its edges; a dashed line marks the centre" style="max-height:320px">
+<figcaption>Orange: where the form keeps the bust exactly as measured. Everywhere else, left and right are made mirror images of each other. Illustrated on a made-up body.</figcaption></figure>
+<p>If you want a perfectly symmetric form, bAnny is one: the model without its pad, made symmetric everywhere.</p>
+
+<h2 id="check">Checking the fit by eye</h2>
+<p>Numbers say how well a fit went on average. Your eyes are better at saying where. Studio's <b>Fit check</b> poses dAnny exactly as it was fitted at each moment and draws its outline over what each phone saw then. Step through the scan and watch it: the outline should hug the body all the way round, from every phone, at every moment.</p>
+<figure class="fig"><img src="/img/fig/fitcheck.webp" width="1094" height="720" alt="Two simulated phone pictures, front and side, of a person in a fitted top and shorts, with the fitted model's outline drawn in pink around them" style="max-height:380px">
+<figcaption>Fit check on a simulated scan: the fitted model's outline (pink) over phone A's and phone B's frames at the same moment. Where it hugs the body, the fit holds.</figcaption></figure>
+
+<h2 id="form">From body to dress form</h2>
+<p>A dress form is a body cut off at the neck and the hips, usually with short arms. With a body model, the cuts come almost for free:</p>
+<ul>
+<li><b>The arms.</b> The model knows which parts of the surface each bone moves. Where the upper-arm bones take over from the trunk is the line round the shoulder where the arm joins the body: the lowest point of that line is the armpit, the highest is the top of the shoulder, and the plane between them is where the arm is cut off. You choose only how much arm to keep, from a short stub to past the elbow. The arms print as separate pieces that lift off on two dowels.</li>
+<li><b>The neck and the hem.</b> One slider each: the neck from just below the base of the neck up to the whole head, the hem from above the hips down into the thighs.</li>
+<li><b>The legs.</b> If the form keeps the tops of the thighs, a tape measure and fabric have to pass between them, so the form's legs are turned out just far enough to leave a 1 cm gap.</li>
+</ul>
+<figure class="fig"><img src="/img/fig/cuts.webp" width="1560" height="760" alt="Three views of a made-up body. Left: the upper arms shaded blue, with a yellow line round each shoulder where the arm joins the trunk and red marks at the armpit and the top of the shoulder. Middle: two shaded bands showing how far the neck and hem cuts can move, with the default cuts as yellow lines. Right: the resulting form, green, cut at the neck and hips with short arms." style="max-height:380px">
+<figcaption>Left: blue where the upper-arm bones move the surface; the yellow line is where the arm meets the trunk, with the armpit and the top of the shoulder in red. Middle: how far the neck and hem cuts can go, with the defaults in yellow. Right: the form those cuts make.</figcaption></figure>
+<p>Then the form is made printable. A rigid core is grown inside the surface at a fixed depth, so pins always go into the soft shell and never hit plastic. The form is cut into pieces by trying every reasonable set of cut heights and keeping the one with the fewest overhangs that fits the printer. Keys, a channel for the centre rod and a seat for the stand are added.</p>
 
 <h2 id="pipeline">The pipeline, step by step</h2>
 <ol>
-<li><b>Calibrate.</b> A printed target covered in square markers (like QR codes, but simpler) stands on the turntable. Each marker's corners are at known places on the target. From where those corners appear in a picture, the phone's position follows, like working out where you are standing from the corners of a building you know. Several snapshots from different angles are adjusted together until they all agree.</li>
-<li><b>Learn the empty room.</b> A few seconds of recording with nobody there gives each pixel's usual colour, and how much it flickers (a TV or a window flickers a lot).</li>
-<li><b>Track.</b> During the scan, ICP (above) follows them turn and sway, slice by slice.</li>
-<li><b>Fuse the depth.</b> Space is chopped into small cubes, 4 mm on a side. Every LiDAR measurement votes on how far each nearby cube is from the surface; each cube keeps the running average. The surface is wherever that average crosses zero. Thousands of noisy votes average into a smooth surface.</li>
-<li><b>Trace the outlines.</b> In every frame, their pixels are the ones that differ from the empty room, are near the LiDAR shape, and aren't far behind them (the LiDAR says how far away everything is). Their edge is found to a fraction of a pixel.</li>
-<li><b>Refine.</b> The surface is adjusted to agree with everything at once: the outlines from both phones, the LiDAR, and each phone's LiDAR bias. It's one large least-squares problem, the same idea as fitting a line through scattered points, with millions of points and a few thousand unknowns. Measurements that disagree with all the others (a hand that moved, a cat that walked through) get less and less say until they're ignored.</li>
-<li><b>Find landmarks.</b> The surface is sliced like a loaf at every few millimetres. The neck, shoulders, armpits, bust, waist and hips are found from how those slices change, and they place the cuts and keep seams off the lines a fitter works to. To check the scan against a tape, the Measure view puts a plane through the shape at any height and tilt and reads the girth there the way a tape does: around the outside, bridging hollows.</li>
-<li><b>Build the form.</b> A rigid core is grown inside the surface at a fixed depth, so pins always go into soft shell and never hit plastic. The form is cut into pieces by trying every reasonable set of cut heights and keeping the one with the fewest overhangs that fits the printer. Keys, a centre rod channel and a stand seat are added.</li>
+<li><b>Calibrate.</b> A printed target covered in square markers (like QR codes, but simpler) is held in front of the phones, or stood on the turntable. Each marker's corners are at known places on the target, so from where they appear in a picture, the phone's position follows, like working out where you are standing from the corners of a building you know. Several snapshots are adjusted together until they all agree.</li>
+<li><b>Learn the empty room.</b> A few seconds of recording with nobody there gives each pixel's usual colour, and how much it flickers.</li>
+<li><b>Find the person.</b> Apple's Vision marks the joints and the person in every frame, and the outline is traced where the picture differs from the empty room, checked against the LiDAR.</li>
+<li><b>Track.</b> ICP follows the turn and the sway, slice by slice, from the LiDAR.</li>
+<li><b>Fit.</b> One body shape and a pose for every moment, fitted to every outline, depth point and joint: bAnny.</li>
+<li><b>Pad.</b> The small departures from the model that many views agree on: dAnny.</li>
+<li><b>Make it symmetric</b>, except the bust, and stand it with the legs a little apart.</li>
+<li><b>Cut and measure.</b> The arms come off at the model's own shoulder line; you set the neck, the hem and how much arm to keep. The Measure view puts a plane through the form at any height and tilt and reads the girth the way a tape does: around the outside, bridging hollows.</li>
+<li><b>Build the form.</b> A rigid core inside a pinnable shell, cut into pieces that fit your printer and key together on a centre rod.</li>
 </ol>
 
 <h2 id="checks">Knowing it worked</h2>
-<p>Every step reports checks: how far the phones' views agree, how much they moved, how much of the surface was guessed rather than seen. If something is off, Studio says what and where, so you can scan again while they're still there.</p>
-<p>Before any of this touches a real person, it runs on a <b>digital twin</b>: a simulated person with a known shape, scanned by simulated phones with realistic noise, biases, sway and even passers-by. Because the true shape is known, every number can be checked. The images on this site come from that twin.</p>
-<p>For the real world, there is a printed <b>test target</b> whose exact shape is known. Scanning it measures the whole chain end to end, from the phones' lenses to the printed parts.</p>
+<p>Every step reports checks: how well the phones' views agree, how much the subject moved, how much of the body was actually seen rather than filled in. If something is off, Studio says what and where, so you can scan again while they're still there. And the two viewers, Scan check and Fit check, let you see it for yourself.</p>
+<p>Before anything touches a real person, it runs on a <b>digital twin</b>: made-up people with a known shape, moving, breathing and turning, scanned by simulated phones with the LiDAR's real flaws modelled, from the smeared edges to the occasional dropped frame. Because the true shape is known, every number can be checked. To keep the test fair, some of the made-up people come from a different body model than the one Doppelmaker fits, so the fit can't simply recognise its own shapes. On those simulations the trunk of dAnny lands about 2 mm from the true surface, half the time, and the waist girth within a few millimetres. The hips are the hardest part and still the least accurate; that is the gap being closed now.</p>
+<p>The images on this page are made-up bodies and simulated scans. No real person's scan is shown anywhere on this site.</p>
 <p>The same story with the maths, the parameters and the open questions: <a href="/technical.html">How Doppelmaker measures, a technical paper</a>.</p>
 </article>
 </main>

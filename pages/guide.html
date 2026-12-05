@@ -13,7 +13,6 @@
 <li><a href="#capture">Capture</a></li>
 <li><a href="#check">Check the result</a></li>
 <li><a href="#later">Come back to a scan later: the Library</a></li>
-<li><a href="#accuracy">Check the rig's accuracy</a></li>
 <li><a href="#messages">Messages</a></li>
 </ol></nav>
 
@@ -28,12 +27,26 @@
 <li><b>Status bar:</b> both phones, the calibration, the empty room, and <b>Pair a phone…</b>. Click any of them to go to the Rig page.</li>
 </ul>
 <figure class="fig"><img src="/img/guide/home.webp" width="1200" height="750" alt="Studio's Home page on first start: Start buttons, an Add a phone card, the rig's three checks and an empty list of recent scans">
-<figcaption>Home on first start. Start a scan, check the rig's accuracy, open a demo, or open a scan from a file.</figcaption></figure>
+<figcaption>Home on first start. Start a scan, open a demo, or open a scan from a file.</figcaption></figure>
 
 <h2 id="map">What you can do from where</h2>
-<p>Every place in Studio, the things you might want there, and where each one takes you. A scan is the document: its recordings, shape, cuts and print settings stay together, and its stages run left to right.</p>
-<figure class="fig"><img src="/img/guide/intents.svg" alt="Flowchart. Open Studio leads to Home. From Home: Settings (preferences and the phones), Pair a phone, Rig (live views, calibrate, empty room), New Scan, Open a demo, open a stored scan, or open a scan from a file. New Scan leads to the scan's Capture stage; Capture leads to Scan check, then Shape, Cuts, Print plan and Export, or Accuracy for the test target. If the rig isn't ready or a phone moved, Capture sends you to Rig." style="background:#fff;border-radius:8px">
-<figcaption>Studio's places and the intents that connect them.</figcaption></figure>
+<p>From <b>Home</b> you can reach Settings, pair a phone, set up the <b>Rig</b> (live views, calibration, the empty room), start a <b>New Scan</b>, open a demo, or open a scan from the Library or a file. A scan is the document: its recordings, body, cuts and print settings stay together, and its stages run left to right along the top. If the rig isn't ready or a phone has moved, Capture sends you to the Rig page.</p>
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 640 96" role="img" aria-label="A scan's stages, left to right: Capture, Scan check, Body model, Fit check, Cuts, Measure, Print plan, Export.">
+  <g font-size="13">
+  <rect x="2" y="30" width="70" height="34" rx="6" fill="#1f4d45"/><text x="37" y="52" text-anchor="middle" fill="#fff" style="fill:#fff">Capture</text>
+  <rect x="82" y="30" width="80" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="122" y="52" text-anchor="middle">Scan check</text>
+  <rect x="172" y="30" width="84" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="214" y="52" text-anchor="middle">Body model</text>
+  <rect x="266" y="30" width="72" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="302" y="52" text-anchor="middle">Fit check</text>
+  <rect x="348" y="30" width="52" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="374" y="52" text-anchor="middle">Cuts</text>
+  <rect x="410" y="30" width="70" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="445" y="52" text-anchor="middle">Measure</text>
+  <rect x="490" y="30" width="72" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="526" y="52" text-anchor="middle">Print plan</text>
+  <rect x="572" y="30" width="64" height="34" rx="6" fill="#f0c419"/><text class="lbl" x="604" y="52" text-anchor="middle">Export</text>
+  <text x="82" y="20">the phones' data</text><text x="172" y="20">the body</text><text x="348" y="20">the form</text>
+  <text x="82" y="86">frames, outlines, Vision</text><text x="172" y="86">bAnny, dAnny</text><text x="266" y="86">model over frames</text>
+  </g>
+</svg>
+<figcaption>A scan's stages. Each lights up as it finishes.</figcaption></figure>
 
 <h2 id="phones">Pair the phones</h2>
 <p>Once per phone. <b>Pair a phone…</b> shows a QR code. Point the iPhone's Camera at it and tap the banner, or in Doppelmaker choose <b>Settings › This Mac › Pair… › Scan the code on the Mac</b>. That's the whole pairing: there is nothing to type. The code works for one phone, once, for five minutes, and it carries your Mac's certificate, so the phone talks only to your Mac, encrypted.</p>
@@ -51,11 +64,11 @@
 <figure class="fig" style="margin:0"><img src="/img/guide/cal-progress.webp" width="1200" height="750" alt="After three snapshots, the possible error and advice"><figcaption>The number is how far the two phones could disagree at the body; under 2 mm is good.</figcaption></figure>
 </div>
 <p><b>Empty room:</b> nobody in either picture, lights as they'll be for the scan, then <b>Record empty room</b> (3 s). It's the background the subject's outline is cut against, worth 3–4 mm of girth, and it's kept with the calibration.</p>
-<figure class="fig"><img src="/img/guide/rig-ready.webp" width="1200" height="750" alt="The rig is ready: phones, calibration and empty room all checked, with New Scan and Check accuracy buttons">
-<figcaption>Ready. From here, start a scan, or check the rig against the test target first.</figcaption></figure>
+<figure class="fig"><img src="/img/guide/rig-ready.webp" width="1200" height="750" alt="The rig is ready: phones, calibration and empty room all checked, with a New Scan button">
+<figcaption>Ready. From here, start a scan.</figcaption></figure>
 
 <h2 id="new">Start a scan</h2>
-<p><b>New Scan…</b> asks three things: what you're scanning (a person's torso, a person's head, or the test target); and who, which is optional and can be named later or never. Every scan is recorded on the rig; for a head, the phones go up to the head and the subject sits on a stool on the turntable. Studio never asks for gender: whether there is a bust to measure is read from the shape, and <b>Scan info</b> can change it.</p>
+<p><b>New Scan…</b> asks what you're scanning (a person's torso, or a head) and who, which is optional and can be named later or never. Every scan is recorded on the rig. Heads are recorded and checked, but not yet made into forms: that flow is being rebuilt. The <b>Body model</b> tab asks the subject's sex, because the body model's starting shape depends on it; nothing else does.</p>
 <figure class="fig"><img src="/img/guide/new-scan.webp" width="1200" height="750" alt="The New Scan sheet"><figcaption>New Scan.</figcaption></figure>
 
 <h2 id="capture">Capture</h2>
@@ -69,12 +82,16 @@
 </div>
 
 <h2 id="check">Check the result</h2>
-<p>The stages along the top light up as they finish. <b>Scan check</b> gives a verdict while the subject is still there, so you can scan again on the spot. <b>Outline diagnostics</b> opens inside the window, with a way back.</p>
-<figure class="fig"><img src="/img/guide/studio-check.webp" width="1200" height="750" alt="Scan check: fused LiDAR points and the surface, with a verdict"><figcaption>Scan check.</figcaption></figure>
-<div class="duo">
-<figure class="fig" style="margin:0"><img src="/img/guide/studio-cuts.webp" width="1200" height="750" alt="Cuts: neck, shoulders, arms and hem"><figcaption>Cuts: drag the shoulder handles, or use the controls. Heights are given from the subject's neck base.</figcaption></figure>
-<figure class="fig" style="margin:0"><img src="/img/guide/studio-print.webp" width="1200" height="750" alt="Print plan: pieces on a rod and the print jobs"><figcaption>Print plan: pieces, sizes and support for your printer.</figcaption></figure>
-</div>
+<p>The stages along the top light up as they finish.</p>
+<ul>
+<li><b>Scan check</b> needs only the phones' data, so it is ready first, while the subject is still there. It gives a verdict (did the phones see the whole body, did Vision find them, were the outlines clean), and shows every frame from every phone side by side, with a slider to step through the scan. Switch on the layers you want over each frame: the phone's person mask, the LiDAR depth, Vision's joints, and the outline. A strip under each phone marks the frames where something went wrong.</li>
+<li><b>Body model</b> fits the body (a few minutes) and shows the depth points, bAnny and dAnny side by side, coloured by how far the pad moved each place or how often it was seen. The subject's sex is set here, and every shape and pose control can be adjusted by hand.</li>
+<li><b>Fit check</b> draws bAnny or dAnny, posed as fitted at each moment, over every phone's frames. Step through and make sure the outline hugs the body all the way round. <b>Misfit</b> colours the frame red where the model sticks out past the outline and blue where it falls short.</li>
+<li><b>Cuts</b>: one slider each for where the neck and the hem are cut, and how much arm to keep. The armpits and shoulders come from the body model.</li>
+<li><b>Measure</b> reads the girth at any height and tilt, the way a tape does.</li>
+<li><b>Print plan</b>: the pieces, their sizes and supports for your printer.</li>
+</ul>
+<figure class="fig"><img src="/img/fig/fitcheck.webp" width="1094" height="720" alt="Two simulated phone pictures, front and side, with the fitted model's outline drawn in pink around the person"><figcaption>What Fit check shows, on a simulated scan: the fitted model's outline over phone A's and phone B's frames at one moment.</figcaption></figure>
 <p><b>Export</b> makes a Bambu Studio project, the STL files, or a scan archive (a .zip). Exporting print files locks the scan for printing: nothing about its shape changes until you choose <b>Re-open for changes</b>, so a later Studio never alters a form you have printed.</p>
 
 <h2 id="later">Come back to a scan later: the Library</h2>
@@ -90,9 +107,6 @@
 <li><b>Scan info</b> sets the title and the subject, overrides the chest, and offers <b>Reprocess</b>, which runs every stage again with the current Studio and keeps your recordings and edits.</li>
 <li><b>Open a scan from a file</b> (Home, or File menu) brings back a scan archive (.zip) or a scan folder from another Mac. Recordings and edits come with it, and the rest is recomputed.</li>
 </ul>
-
-<h2 id="accuracy">Check the rig's accuracy</h2>
-<p>Scan the printed test target like a person: <b>New Scan › The test target</b>. Instead of a form, the last stage is <b>Accuracy</b>. Studio aligns the scan with the target's exact shape (turning and moving it, never scaling) and reports, section by section, how far the surface is from the truth, the girth errors a tape would see, and whether black parts read differently from white ones.</p>
 
 <h2 id="messages">Messages</h2>
 <p>Problems appear in a <b>Needs attention</b> box under the step card, each with what to do.</p>
