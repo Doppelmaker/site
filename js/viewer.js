@@ -22,7 +22,19 @@ export async function start(box) {
   const parts = {};
   g.scene.traverse(o => { if (o.isMesh) { o.geometry.computeVertexNormals(); o.material = o.name.endsWith("core") ? core : shell; parts[o.name] = o; } });
   const home = Object.fromEntries(Object.entries(parts).map(([k, o]) => [k, o.position.clone()]));
-  const spread = { P1: [0, 0, -40], P2L: [-70, 0, 110], P2R: [70, 0, 110], AL: [-170, 0, 130], AR: [170, 0, 130] };
+  // pull apart by name: P<slice>[R|L][F|B] up by slice, halves and quarters apart; arms out beside the top slice
+  const mid = {};
+  for (const [k, o] of Object.entries(parts)) { o.geometry.computeBoundingBox(); mid[k] = o.geometry.boundingBox.getCenter(new THREE.Vector3()); }
+  const all = Object.values(mid).reduce((a, c) => a.add(c), new THREE.Vector3()).divideScalar(Math.max(1, Object.keys(mid).length));
+  const names = Object.keys(parts).map(k => k.split("-")[0]);
+  const nsl = Math.max(1, ...names.map(n => +((/^P(\d+)/.exec(n) || [0, 1])[1])));
+  const spread = {};
+  for (const [k, o] of Object.entries(parts)) {
+    const n = k.split("-")[0], c = mid[k];
+    const m = /^P(\d+)([RL]?)([FB]?)$/.exec(n), sx = Math.sign(c.x - all.x) || 1, sy = Math.sign(c.y - all.y) || 1;
+    if (m) spread[n] = [m[2] ? sx * 45 : 0, m[3] ? sy * 45 : 0, (+m[1] - 1) * 90];
+    else if (/^A[RL]$/.test(n)) spread[n] = [sx * 150, 0, (nsl - 1) * 90];
+  }
   let t = 0, target = 0;
   const place = () => { for (const [k, o] of Object.entries(parts)) { const s = spread[k.split("-")[0]] || [0, 0, 0];
     o.position.set(home[k].x + s[0] * t, home[k].y + s[1] * t, home[k].z + s[2] * t); } };

@@ -18,7 +18,7 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/img/favicon-64.png" alt="" width="32" height="32">Doppelmaker</a>
-<nav aria-label="Main"><a href="/how-it-works.html">How it works</a><a href="/rig.html" aria-current="page">The rig</a><a href="/guide.html">Guide</a><a href="/technical.html">Technical</a><a href="/support.html">Support</a></nav>
+<nav aria-label="Main"><a href="/how-it-works.html">How it works</a><a href="/rig.html" aria-current="page">The rig</a><a href="/printing.html">Printing</a><a href="/guide.html">Guide</a><a href="/technical.html">Technical</a><a href="/support.html">Support</a></nav>
 </div></header>
 <section class="pagehead"><div class="wrap">
 <h1>The rig</h1>
@@ -29,7 +29,7 @@
 <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#why">Why a rig</a></li>
 <li><a href="#layout">Layout</a></li>
-<li><a href="#arms">Arm supports</a></li>
+<li><a href="#arms">Arm poles</a></li>
 <li><a href="#session">A session</a></li>
 <li><a href="#calibrate">Calibrating: castle or tree</a></li>
 <li><a href="#good">What makes a good scan</a></li>
@@ -43,24 +43,8 @@
 <p>The rig fixes both. The phones don't move, so their positions are measured once and stay exact. The person turns slowly on a turntable, so every side is seen, and two phones watching from different directions catch every lean and breath so Doppelmaker can take them out. <a href="/how-it-works.html#turntable">How it works</a> explains the reasoning in more depth.</p>
 
 <h2 id="layout">Layout</h2>
-<figure class="fig">
-<svg class="diagram" viewBox="0 0 560 330" role="img" aria-label="Top-down view of the rig: a turntable in the middle, phone A about a metre in front of it, phone B about a metre to its side, at right angles, both pointing at the turntable centre.">
-  <circle cx="280" cy="150" r="60" fill="#1f4d45"/>
-  <ellipse cx="280" cy="150" rx="34" ry="22" fill="var(--form)" stroke="#153832" stroke-width="2"/>
-  <path d="M232 106 a66 66 0 0 1 96 0" fill="none" stroke="#f0c419" stroke-width="3" marker-end="url(#ah2)"/>
-  <defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f0c419"/></marker></defs>
-  <text class="lbl" x="250" y="66">turntable</text>
-  <rect x="268" y="282" width="24" height="14" rx="3" fill="#17221e"/>
-  <text class="lbl" x="300" y="294">phone A</text><text x="300" y="311">in front, at navel height</text>
-  <line x1="280" y1="282" x2="280" y2="214" stroke="#3a64a8" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="288" y="252">about 1 m</text>
-  <rect x="452" y="138" width="14" height="24" rx="3" fill="#17221e"/>
-  <text class="lbl" x="430" y="186">phone B</text><text x="400" y="203">at the subject's side, above</text><text x="400" y="219">the shoulders</text>
-  <line x1="452" y1="150" x2="344" y2="150" stroke="#3a64a8" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="372" y="140">about 1 m</text>
-</svg>
-<figcaption>From above. The two phones are about a metre from the turntable centre and at right angles to each other.</figcaption>
-</figure>
+<figure class="fig"><img src="/img/rig-top.svg" width="900" height="640" alt="The rig from above. The subject stands on a 36 by 24 inch platform on the turntable, arms out, with an arm pole on each side. Phone A stands 1 metre in front of the turntable axis and phone B 1 metre to the subject's right, at right angles to A. Their masts stand in floor sockets screwed to one board running diagonally between them. Each phone's view, 53 degrees across, takes in the whole platform." style="background:#fff;border-radius:8px;max-height:none;width:100%;max-width:900px">
+<figcaption>From above. The phones are about a metre from the turntable's axis and at right angles to each other; one board joins their two floor sockets, so they stay that way.</figcaption></figure>
 <figure class="fig"><img src="/img/rig-side.svg" width="1300" height="500" alt="Side views. Phone A, in front, has its lens at the subject's navel, tilted up 10 degrees; its view reaches from the upper thighs to above the head. Phone B, at the side, has its lens about 20 cm above the shoulders, tilted down 12 degrees; its view reaches from below the hips to above the head. Each phone is about a metre from the turntable axis, and each phone's cap sits about 22 cm below its lens." style="background:#fff;border-radius:8px">
 <figcaption>From the side, each phone in its own plane, on a 1.65 m subject. Each phone sees 67° from top to bottom of its picture (the LiDAR depth covers the same picture). The red lines are where each view ends on the nearest part of the body.</figcaption></figure>
 <p>Setting the heights, measured from the subject, never from the floor:</p>
@@ -78,27 +62,22 @@
 <h3>A third phone</h3>
 <p>A third phone (any LiDAR iPhone, 12 Pro on) is used as soon as it has a role in Studio: no setting says where it stands, because calibration measures that. The layout worth trying is three phones about a metre out and 120° apart: A in front at navel height, the other two behind the subject to either side, one above the shoulders and one at chest height. At every moment the three outlines then box the body in from six evenly spread directions, and every part of it faces some phone. Studio's live views show one column per phone, its picture on top and its depth below, however many there are.</p>
 
-<h2 id="arms">Arm supports</h2>
-<p>The scan pose is <b>upper arms 35–40° out from the sides</b>, arms straight, palms toward the legs, thumbs forward. That opens the armpits and keeps the arms clear of the waist and hips in every phone's view, so the sides of the body are seen and the arms stay separate from the trunk in the form. Held up unsupported, the pose is tiring and the arms drift. Supported, it is easy: each forearm lies in a trough and each hand closes on a grip, so the arm's weight runs down the forearm into the grip.</p>
-<figure class="fig"><img src="/img/arm-stalks.svg" width="1300" height="640" alt="Where the arm stalks stand. From above: the 36 by 24 inch platform, the subject centred on the turntable axis and facing forward, a stalk on each side 420 mm out from the axis and 60 mm behind it, with the forearms of a 5 foot 4 woman and a heavy 6 foot 3 man passing in front of both stalks. From the front: both with their upper arms 35 degrees out from their sides, the stalks standing just outside their hands." style="background:#fff;border-radius:8px;max-height:none;width:100%">
-<figcaption>The same two stalk positions serve a 5 ft 4 in woman (filled) and a heavy 6 ft 3 in man (dashed), both with upper arms 35° out. Made-up bodies from the Anny body model.</figcaption></figure>
-<h3>Where the stalks stand</h3>
-<p>A 3/4-inch EMT stalk stands on each side of the subject, in a printed rim socket screwed to the platform the subject stands on (36 in wide × 24 in deep). The platform turns with the subject, so everything is measured from the platform, never from the phones:</p>
+<h2 id="arms">Arm poles</h2>
+<p>The scan pose is <b>upper arms 35–40° out from the sides</b>, arms straight, palms toward the legs, thumbs forward. That opens the armpits and keeps the arms clear of the waist and hips in every phone's view, so the sides of the body are seen and the arms stay separate from the trunk in the form. Most people can't hold that pose steadily for a whole take, so each hand rests its weight on a grip: a fist round a short bar running front to back. Nothing else touches the arm, so the gap between the arm and the body stays open for the phones.</p>
+<figure class="fig"><img src="/img/arm-poles.svg" width="1300" height="730" alt="The arm poles. From the front: on each side a vertical conduit pole 364 mm out from the turntable axis, a printed elbow on top at 750 mm, and a square wooden dowel leaning 36 degrees outward from it, with a printed grip under each hand of a 5 foot 4 woman and a heavy 6 foot 3 man, both with upper arms 35 degrees out. From above: the poles level with the subject's middle and the grips reaching forward to the hands." style="background:#fff;border-radius:8px;max-height:none;width:100%">
+<figcaption>One setting fits everyone: the grip's place on the dowel. A 5 ft 4 in woman (filled, red grips) and a heavy 6 ft 3 in man (dashed, blue grips), both with upper arms 35° out. Made-up bodies from the Anny body model; the parts are drawn from the rig's own geometry.</figcaption></figure>
+<h3>Why a leaning pole</h3>
+<p>On posed bodies from a 5 ft 4 in woman to a heavy 6 ft 3 in man, with the arms 35° or 40° out, every palm lies within 10 mm of one straight line leaning 36° outward from vertical. So a dowel runs along that line, just behind the palms, and the grip's place on it is the only thing to set. The first supports had forearm troughs, ramps and carriers; they took ten times the plastic, filled the gap between the arm and the body that the phones need to see, and their weight high on the stalk made it sway.</p>
+<h3>Each side</h3>
 <ul>
-<li><b>Across:</b> each stalk's centre <b>420 mm (16½ in) out from the turntable axis</b>, one each side: 840 mm (33 in) apart, centre to centre. On the oval that is about 28 mm in from its edge.</li>
-<li><b>Front to back:</b> both <b>60 mm (2⅜ in) behind</b> the side-to-side line through the axis, on the side away from where the subject faces.</li>
-<li>The subject stands centred on the axis, facing the platform's front.</li>
+<li><b>A vertical pole</b>: 3/4-inch EMT conduit, 734 mm, standing in a printed <b>rim socket</b> screwed to the platform the subject stands on (36 in wide × 24 in deep), <b>364 mm out from the turntable axis</b> on each side (728 mm between the two), level with the axis front to back.</li>
+<li><b>A printed elbow</b> on top of the pole, 750 mm above the platform. It has a round socket down for the conduit (gravity and crush ribs hold it) and a square socket leaning 36° out for the dowel, fixed with two #8 wood screws.</li>
+<li><b>A 1-inch square hardwood dowel</b>, 430 mm (one 36-inch dowel makes both sides). Square, because the hand's weight sits in front of a pole that leans sideways and would twist a grip round a round pole; a square one can't turn.</li>
+<li><b>A printed grip</b>: a square sleeve on the dowel with the bar built in, reaching 170 mm forward, its front end 15° down (a fist holds a bar on the diagonal).</li>
 </ul>
-<p>Why not straight out at the sides (3 and 9 o'clock)? With the upper arms 35–40° out and the arms straight, every forearm falls about 50° below level and points 15–17° forward of straight out. A stalk on the side-to-side line would stand under the forearm and the hand. 60 mm back puts it just behind them: every forearm, from a 5 ft 4 in woman to a heavy 6 ft 3 in man, passes 7 cm or more in front of its stalk. A stalk cut for a tall subject (1.26 m) stands behind a shorter subject's arm, out of the way.</p>
-<h3>Small and large subjects</h3>
-<p>The stalks never move: the same two positions serve a 5 ft 4 in woman and a heavy 6 ft 3 in man. Everything else is fitted to the subject on the day, by hand and without tools. The aim is always the same: <b>the upper arm about 35° from vertical (35–40° is fine), the arm straight and relaxed, the forearm resting in its trough</b>. Set the supports to the arm, never the arm to the supports.</p>
-<ul>
-<li><b>Height and heading</b>: the carrier slides up and down the stalk and turns on it; turning its cap by hand clamps it. Lower it until the forearm just rests in the trough, pointing along the forearm.</li>
-<li><b>Slope</b>: the carrier's paddle takes the ramp at three slopes, so the trough can follow a forearm that falls more or less steeply.</li>
-<li><b>Trough</b>: lifts out and drops into other holes on the ramp, along the slope and across it, to sit under the forearm.</li>
-<li><b>Grip</b>: moves along the trough to wherever the hand closes.</li>
-</ul>
-<p>Studio asks for the same pose when no supports are used: arms held out about 35° from vertical, the hands a forearm's length from the hips, nowhere touching the body.</p>
+<h3>Fitting it to the subject</h3>
+<p>The poles never move. Turn each vertical pole once, at set-up, so its dowel leans straight out to the side, and tighten its cap. Then, per subject: <b>lift a grip's bar a little and it slides; let go with weight on it and it locks.</b> The sleeve has a little play on the dowel, and the hand's weight, well in front of the dowel, tilts it a degree and a half until two of its edges bite, like the sliding jaw of an F-clamp. Slide each grip until the fist sits on the bar without the shoulder lifting. On the posed bodies the grip sits from about 160 mm up the dowel (5 ft 4 in) to 400 mm (6 ft 3 in, arms 40° out).</p>
+<p>If a grip creeps down under a hand, rub the dowel's faces with chalk or fine sandpaper for more friction. Studio asks for the same pose when no poles are used: arms held out about 35° from vertical, the hands a forearm's length from the hips, nowhere touching the body.</p>
 
 <h2 id="session">A session</h2>
 <ol>
@@ -165,7 +144,7 @@
 <tr><td>Phone cradle</td><td>1 per phone</td><td>Holds the phone (case off) and slides onto the head's dovetail. One for every LiDAR iPhone, 12 Pro to 17 Pro Max, regular or Max; print the ones for your phones. Every head takes any of them, and the phones don't need to match.</td></tr>
 <tr><td>Calibration castle</td><td>1</td><td>Two colours, 15 markers, held by hand. Measures where the phones are at the start of every session.</td></tr>
 <tr><td>Calibration tree</td><td>3 segments, 1 foot</td><td>Two colours, 33 markers; stands on the turntable on its own, on a length of conduit. Each segment fills one 330 × 320 mm plate.</td></tr>
-<tr><td>Arm supports</td><td>2 sets</td><td>A rim socket, a carrier (clamps on the stalk), a ramp, a forearm trough with two pins, and a grip, each side (left and right are mirrored). See <a href="#arms">Arm supports</a>.</td></tr>
+<tr><td>Arm poles</td><td>2 sets</td><td>A rim socket (with a collet and cap), an elbow and a grip each side. The elbow and the grip are the same part on both sides. See <a href="#arms">Arm poles</a>.</td></tr>
 <tr><td>Body marker sheets</td><td>optional</td><td>Printable sticker sheets (PDF) for tracking help.</td></tr>
 </table></div>
 <p>Print in PETG or PLA. The castle and the tree print in two colours (white and black) on a multi-material printer, and their files already set finer layers where there are threads.</p>
@@ -176,7 +155,7 @@
 <li><b>For the tree</b>: one more length of the same conduit, about 1.5 m (1.8 m if it will also calibrate the phones raised for head scans). Nothing else.</li>
 <li><b>A board</b> joining the two floor sockets, so the masts stay at right angles: 3/4-inch plywood ripped 200 mm (8 in) × 1.8 m, or a 2x8. A 2x6 works too; the sockets' 180 mm flanges overhang it a little, but their screws still land in it. A third mast needs its own base, for example a 600 mm square of the same plywood.</li>
 <li><b>Eight wood screws</b> (#10 × 3/4-inch flat-head) for the sockets.</li>
-<li><b>For the arm supports</b>: two more lengths of 3/4-inch EMT, 1.26 m each (enough for a 6 ft 3 in subject), and eight more of the same screws for the rim sockets. The platform the subject stands on: 36 × 24 in (an oval, or anything that size).</li>
+<li><b>For the arm poles</b>: two more lengths of 3/4-inch EMT, 734 mm each; one 36-inch length of 1-inch square hardwood dowel (cut into two 430 mm pieces; measure it, the parts expect 25.4 mm and take 24.8–26.2); eight more #10 screws for the rim sockets and four #8 × 1-inch flat-head wood screws for the elbows. The platform the subject stands on: 36 × 24 in (an oval, or anything that size).</li>
 <li><b>A turntable</b> rated for a person's weight, turned by hand or by motor, slowly and steadily.</li>
 <li><b>Two right-angle USB-C cables and chargers.</b></li>
 </ul>

@@ -18,7 +18,7 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/img/favicon-64.png" alt="" width="32" height="32">Doppelmaker</a>
-<nav aria-label="Main"><a href="/how-it-works.html">How it works</a><a href="/rig.html">The rig</a><a href="/guide.html" aria-current="page">Guide</a><a href="/technical.html">Technical</a><a href="/support.html">Support</a></nav>
+<nav aria-label="Main"><a href="/how-it-works.html">How it works</a><a href="/rig.html">The rig</a><a href="/printing.html">Printing</a><a href="/guide.html" aria-current="page">Guide</a><a href="/technical.html">Technical</a><a href="/support.html">Support</a></nav>
 </div></header>
 <section class="pagehead"><div class="wrap">
 <h1>A scan, start to finish</h1>
@@ -28,13 +28,12 @@
 <main class="wrap article">
 <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#window">The Studio window</a></li>
-<li><a href="#map">What you can do from where</a></li>
+<li><a href="#map">A scan's stages</a></li>
 <li><a href="#phones">Pair the phones</a></li>
-<li><a href="#rig">Set up the rig</a></li>
-<li><a href="#new">Start a scan</a></li>
-<li><a href="#capture">Capture</a></li>
+<li><a href="#rig">Calibrate the rig</a></li>
+<li><a href="#new">Record a scan</a></li>
 <li><a href="#check">Check the result</a></li>
-<li><a href="#later">Come back to a scan later: the Library</a></li>
+<li><a href="#later">Come back to a scan later</a></li>
 <li><a href="#messages">Messages</a></li>
 </ol></nav>
 
@@ -42,33 +41,31 @@
 <p class="aside">The screens here come from Doppelmaker's digital twin: Studio running for real, with two simulated phones and a simulated person. Your room and your phones will look different; the steps are the same.</p>
 
 <h2 id="window">The Studio window</h2>
-<p>Studio opens on <b>Home</b>, with nothing to fill in. One window holds everything:</p>
+<p>Studio opens on <b>Scans</b>. One window holds everything:</p>
 <ul>
-<li><b>Sidebar:</b> Home, Library, Rig, and your scans, grouped by subject.</li>
-<li><b>Toolbar:</b> the page's title and <b>New Scan…</b> (⌘N). <b>Settings</b> is ⌘, or the button at the foot of the sidebar.</li>
-<li><b>Status bar:</b> both phones, the calibration, the empty room, and <b>Pair a phone…</b>. Click any of them to go to the Rig page.</li>
+<li><b>Sidebar</b>, in three groups. <b>Open</b>: Scans (everything recorded and processed, newest first), Recordings, and Debug recording (record the phones until you stop, for checking the rig). <b>Rig</b>: Calibration, with a lamp for its state. <b>Scan</b>: New dress-form scan and New wig-head scan, greyed out until both phones are on, calibrated, and haven't moved. Below them, the scans you've processed.</li>
+<li><b>Status bar:</b> each phone, the calibration and the empty room. Click any of them for the Calibration page.</li>
+<li><b>Settings</b> is ⌘, or the button at the foot of the sidebar.</li>
 </ul>
-<figure class="fig"><img src="/img/guide/home.webp" width="1200" height="750" alt="Studio's Home page on first start: Start buttons, an Add a phone card, the rig's three checks and an empty list of recent scans">
-<figcaption>Home on first start. Start a scan, open a demo, or open a scan from a file.</figcaption></figure>
+<p>The Scans page has one row per recording, with the scans made from it: open one, process a recording as a dress form or a wig head, or use it as a calibration. Each row's <b>⋯</b> menu has the rest: other runs, process again with other settings, rename, export, show in Finder, delete.</p>
 
-<h2 id="map">What you can do from where</h2>
-<p>From <b>Home</b> you can reach Settings, pair a phone, set up the <b>Rig</b> (live views, calibration, the empty room), start a <b>New Scan</b>, open a demo, or open a scan from the Library or a file. A scan is the document: its recordings, body, cuts and print settings stay together, and its stages run left to right along the top. If the rig isn't ready or a phone has moved, Capture sends you to the Rig page.</p>
+<h2 id="map">A scan's stages</h2>
+<p>A scan is the document: its recording, body, cuts and print settings stay together, and its stages run left to right along the top. Each lights up as it finishes.</p>
 <figure class="fig">
-<svg class="diagram" viewBox="0 0 640 96" role="img" aria-label="A scan's stages, left to right: Capture, Scan check, Body model, Fit check, Cuts, Measure, Print plan, Export.">
+<svg class="diagram" viewBox="0 0 640 96" role="img" aria-label="A scan's stages, left to right: Scan check, Body model, Fit check, Cuts, Measure, Print plan, Export.">
   <g font-size="13">
-  <rect x="2" y="30" width="70" height="34" rx="6" fill="#1f4d45"/><text x="37" y="52" text-anchor="middle" fill="#fff" style="fill:#fff">Capture</text>
-  <rect x="82" y="30" width="80" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="122" y="52" text-anchor="middle">Scan check</text>
-  <rect x="172" y="30" width="84" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="214" y="52" text-anchor="middle">Body model</text>
-  <rect x="266" y="30" width="72" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="302" y="52" text-anchor="middle">Fit check</text>
-  <rect x="348" y="30" width="52" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="374" y="52" text-anchor="middle">Cuts</text>
-  <rect x="410" y="30" width="70" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="445" y="52" text-anchor="middle">Measure</text>
-  <rect x="490" y="30" width="72" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="526" y="52" text-anchor="middle">Print plan</text>
-  <rect x="572" y="30" width="64" height="34" rx="6" fill="#f0c419"/><text class="lbl" x="604" y="52" text-anchor="middle">Export</text>
-  <text x="82" y="20">the phones' data</text><text x="172" y="20">the body</text><text x="348" y="20">the form</text>
-  <text x="82" y="86">frames, outlines, Vision</text><text x="172" y="86">bAnny, dAnny</text><text x="266" y="86">model over frames</text>
+  <rect x="2" y="30" width="86" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="45" y="52" text-anchor="middle">Scan check</text>
+  <rect x="98" y="30" width="90" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="143" y="52" text-anchor="middle">Body model</text>
+  <rect x="198" y="30" width="80" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="238" y="52" text-anchor="middle">Fit check</text>
+  <rect x="288" y="30" width="60" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="318" y="52" text-anchor="middle">Cuts</text>
+  <rect x="358" y="30" width="78" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="397" y="52" text-anchor="middle">Measure</text>
+  <rect x="446" y="30" width="86" height="34" rx="6" fill="#eeeae0" stroke="#1f4d45"/><text class="lbl" x="489" y="52" text-anchor="middle">Print plan</text>
+  <rect x="542" y="30" width="94" height="34" rx="6" fill="#f0c419"/><text class="lbl" x="589" y="52" text-anchor="middle">Export</text>
+  <text x="2" y="20">the phones' data</text><text x="98" y="20">the body</text><text x="288" y="20">the form</text>
+  <text x="2" y="86">frames, outlines, Vision</text><text x="198" y="86">model over frames</text><text x="446" y="86">pieces, beds, filament</text>
   </g>
 </svg>
-<figcaption>A scan's stages. Each lights up as it finishes.</figcaption></figure>
+<figcaption>A scan's stages, from the phones' data to the files for the printer.</figcaption></figure>
 
 <h2 id="phones">Pair the phones</h2>
 <p>Once per phone. <b>Pair a phone…</b> shows a QR code. Point the iPhone's Camera at it and tap the banner, or in Doppelmaker choose <b>Settings › This Mac › Pair… › Scan the code on the Mac</b>. That's the whole pairing: there is nothing to type. The code works for one phone, once, for five minutes, and it carries your Mac's certificate, so the phone talks only to your Mac, encrypted.</p>
@@ -76,32 +73,25 @@
 <figure class="fig"><img src="/img/guide/settings.webp" width="1200" height="750" alt="Studio's Settings sheet with General, Capture, Phones and Printing panes">
 <figcaption>Settings: General, Capture (turn speed, how far to turn), Phones (roles, Identify, Forget, rig recording settings), Printing (defaults for new scans).</figcaption></figure>
 
-<h2 id="rig">Set up the rig</h2>
-<p>The <b>Rig</b> page shows four live views: each phone's colour picture and its LiDAR depth, coloured by distance, with anything outside the subject's zone dimmed. Check the subject is inside both phones' depth from neck to hips. The page warns when the top of the subject leaves a phone's view. It is set up once and stays set up until a phone moves. Steps along the top: Phones, Calibrate, Empty room, Ready. The space bar presses each step's main button.</p>
-<figure class="fig"><img src="/img/guide/phones.webp" width="1200" height="750" alt="The Rig page with two phones connected and no roles yet">
-<figcaption>Two phones connected, no roles yet. Give the phone in front of the subject role A and the one at their side role B; <b>Identify</b> flashes a phone's screen.</figcaption></figure>
-<p><b>Calibrate:</b> hold the castle where the subject's chest will be, in view of both phones, and press <b>Take snapshot</b>. Move it somewhere new and take another, about six to eight in all. Each live view draws the castle's frame where the phone thinks it is, a 3 × 3 grid of where the castle has been, and a yellow <b>next: here</b> box.</p>
+<h2 id="rig">Calibrate the rig</h2>
+<p>The <b>Calibration</b> page shows four live views: each phone's colour picture and its LiDAR depth, coloured by distance. Give the phone in front of the subject role A and the one at their side role B; <b>Identify</b> flashes a phone's screen. Calibration is done once per camera setup and holds until a phone moves; Studio watches each phone's view and says when one has.</p>
+<figure class="fig"><img src="/img/guide/phones.webp" width="1200" height="750" alt="The calibration page with two phones connected and no roles yet">
+<figcaption>Two phones connected, no roles yet.</figcaption></figure>
+<p>Hold the castle where the subject's chest will be, in view of both phones, and press <b>Take snapshot</b>. Move it somewhere new and take another, about six to eight in all, or stand the calibration tree on the turntable and let it turn. Each live view draws the target's frame where the phone thinks it is, a 3 × 3 grid of where it has been, and a yellow <b>next: here</b> box.</p>
 <div class="duo">
 <figure class="fig" style="margin:0"><img src="/img/guide/cal-first.webp" width="1200" height="750" alt="Both live views show the castle tracked, with a yellow next: here box"><figcaption>Castle tracked by both phones.</figcaption></figure>
 <figure class="fig" style="margin:0"><img src="/img/guide/cal-progress.webp" width="1200" height="750" alt="After three snapshots, the possible error and advice"><figcaption>The number is how far the two phones could disagree at the body; under 2 mm is good.</figcaption></figure>
 </div>
-<p><b>Empty room:</b> nobody in either picture, lights as they'll be for the scan, then <b>Record empty room</b> (3 s). It's the background the subject's outline is cut against, worth 3–4 mm of girth, and it's kept with the calibration.</p>
-<figure class="fig"><img src="/img/guide/rig-ready.webp" width="1200" height="750" alt="The rig is ready: phones, calibration and empty room all checked, with a New Scan button">
-<figcaption>Ready. From here, start a scan.</figcaption></figure>
+<p><b>The empty room</b> is the background each outline is cut against, worth 3–4 mm of girth. You don't record it by hand any more: whenever the recording page is open, the rig is calibrated and nobody is in either phone's view, Studio records a few seconds of the empty room by itself, and again if the last one is more than ten minutes old.</p>
 
-<h2 id="new">Start a scan</h2>
-<p><b>New Scan…</b> asks what you're scanning (a person's torso, or a head) and who, which is optional and can be named later or never. Every scan is recorded on the rig. Heads are recorded and checked, but not yet made into forms: that flow is being rebuilt. The <b>Body model</b> tab asks the subject's sex, because the body model's starting shape depends on it; nothing else does.</p>
-<figure class="fig"><img src="/img/guide/new-scan.webp" width="1200" height="750" alt="The New Scan sheet"><figcaption>New Scan.</figcaption></figure>
-
-<h2 id="capture">Capture</h2>
-<p>A scan opens on its first stage, <b>Capture</b>. On the rig: Subject, Scan, Arms up (optional), Finish. If the rig isn't ready, or a phone has moved since calibration, the card says what's missing and takes you to the Rig page.</p>
-<figure class="fig"><img src="/img/guide/subject.webp" width="1200" height="750" alt="The Subject step: a checklist and what to say"><figcaption>Get the subject ready: a short checklist, and the words to say. With <b>Speak instructions aloud</b> on, the Mac says them.</figcaption></figure>
-<p>Press <b>Start scan</b> and turn the turntable steadily. The card shows <b>how far the subject has turned</b>, measured live from the phones' depth rather than estimated from a timer. Stop once it passes the target, 750° by default: two full turns plus some overlap.</p>
-<figure class="fig"><img src="/img/guide/scanning.webp" width="1200" height="750" alt="Scanning: degrees turned, measured from the phones' depth, with a bar to 750 degrees and a Stop button"><figcaption>Scanning: degrees turned against the target. Space stops it.</figcaption></figure>
-<div class="duo">
-<figure class="fig" style="margin:0"><img src="/img/guide/receiving.webp" width="1200" height="750" alt="Receiving the scan from both phones"><figcaption>The phones send their recordings.</figcaption></figure>
-<figure class="fig" style="margin:0"><img src="/img/guide/finish.webp" width="1200" height="750" alt="Finish: Process scan"><figcaption>Finish: <b>Process scan</b> moves on to Scan check.</figcaption></figure>
-</div>
+<h2 id="new">Record a scan</h2>
+<p>Click <b>New dress-form scan</b> in the sidebar (⌘N). Recording takes three steps on one page.</p>
+<ol>
+<li><b>Who and how.</b> A name or client code (optional, and can be set later), the body model to start from (female, male, or let the fit decide), the printer, and notes. A short checklist says what the subject should wear: close-fitting, matte clothing, long hair under a wig cap or up in a bun, nothing else on the turntable. Then <b>Start recording session</b>.</li>
+<li><b>Set the subject up.</b> Both phones' live views, colour and depth, side by side, with what the Mac's Vision sees drawn over them: the person's outline, their mask, and their joints, each switchable. Use them to get the subject centred, upright, and in the scan pose, hands on the arm poles' grips. A <b>Ready</b> list beside the views shows each phone (live, and not moved since calibration), the calibration and the empty room. Nothing records until you press <b>Start recording</b>.</li>
+<li><b>Record.</b> Turn the turntable slowly and steadily. Studio counts the turns and their speed, measured from the phones' own data; stop whenever you choose with <b>Stop recording</b>; two turns are plenty. The phones send their recordings over, then <b>Process it</b> starts on its own, and you can open the scan from Scans.</li>
+</ol>
+<p>A wig-head scan works the same way, with the subject seated on a stool and the phones raised for the head.</p>
 
 <h2 id="check">Check the result</h2>
 <p>The stages along the top light up as they finish.</p>
@@ -111,40 +101,33 @@
 <li><b>Fit check</b> draws bAnny or dAnny, posed as fitted at each moment, over every phone's frames. Step through and make sure the outline hugs the body all the way round. <b>Misfit</b> colours the frame red where the model sticks out past the outline and blue where it falls short.</li>
 <li><b>Cuts</b>: one slider each for where the neck and the hem are cut, and how much arm to keep. The armpits and shoulders come from the body model.</li>
 <li><b>Measure</b> reads the girth at any height and tilt, the way a tape does.</li>
-<li><b>Print plan</b>: the pieces, their sizes and supports for your printer.</li>
+<li><b>Print plan</b>: the pieces on your printer's beds, which face goes down, the keys and snap pins, and how much filament each piece takes. <a href="/printing.html">Printing the form</a> explains the pieces.</li>
 </ul>
 <figure class="fig"><img src="/img/fig/fitcheck.webp" width="1094" height="720" alt="Two simulated phone pictures, front and side, with the fitted model's outline drawn in pink around the person"><figcaption>What Fit check shows, on a simulated scan: the fitted model's outline over phone A's and phone B's frames at one moment.</figcaption></figure>
 <p><b>Export</b> makes a Bambu Studio project, the STL files, or a scan archive (a .zip). Exporting print files locks the scan for printing: nothing about its shape changes until you choose <b>Re-open for changes</b>, so a later Studio never alters a form you have printed.</p>
 
-<h2 id="later">Come back to a scan later: the Library</h2>
-<p>The <b>Library</b> shows every scan you have made, grouped by subject, with a picture of the shape, a frame from the recording, the main measurements, and whether it was printed. Find a subject by name, or show only torsos, heads or printed scans.</p>
+<h2 id="later">Come back to a scan later</h2>
 <ul>
-<li><b>Load for printing</b> opens the scan's print plan just as it was, to print another copy or export again.</li>
-<li><b>Re-open for changes</b> opens it to edit; a scan locked for printing asks first.</li>
-<li>The <b>⋯</b> menu exports a scan archive, compacts a scan (keeps what printing needs, drops results that can be recomputed), locks or unlocks it, or deletes it.</li>
-<li><b>Storage</b>, at the top, shows what the data folder holds and how much space the Mac has left. <b>Clear system data</b> empties the Trash and removes unfinished uploads, old logs and picture caches. Below it, choose how long deleted scans, unfinished uploads and unused phones are kept, and whether old scans are compacted by themselves.</li>
-</ul>
-<ul>
-<li>Every scan also stays in the sidebar. Open it and everything is as you left it, edits included.</li>
-<li><b>Scan info</b> sets the title and the subject, overrides the chest, and offers <b>Reprocess</b>, which runs every stage again with the current Studio and keeps your recordings and edits.</li>
-<li><b>Open a scan from a file</b> (Home, or File menu) brings back a scan archive (.zip) or a scan folder from another Mac. Recordings and edits come with it, and the rest is recomputed.</li>
+<li><b>Scans</b> lists every recording, newest first, with the scans made from it. Search by name, or show only dress forms, wig heads, calibrations or debug recordings.</li>
+<li><b>Open</b> takes you back to a scan exactly as you left it, edits included. Exporting print files locks a scan for printing: nothing about its shape changes until you choose <b>Re-open for changes</b>, so a later Studio never alters a form you have printed.</li>
+<li>The row's <b>⋯</b> menu processes the recording again (with the current Studio, or as the other kind, or with other settings), renames it, sets the subject and notes, exports a scan archive (.zip), shows it in Finder, or deletes it.</li>
+<li><b>Open a scan from a file</b> brings back a scan archive or a scan folder from another Mac. Recordings and edits come with it, and the rest is recomputed.</li>
 </ul>
 
 <h2 id="messages">Messages</h2>
-<p>Problems appear in a <b>Needs attention</b> box under the step card, each with what to do.</p>
+<p>Problems appear where you are: on the recording page's Ready list, on the Calibration page, or in the scan's own pages, each with what to do.</p>
 <div class="tablewrap"><table class="parts">
 <tr><th>Message</th><th>What to do</th></tr>
 <tr><td>Phone A is offline.</td><td>Unlock it and open Doppelmaker. Same Wi-Fi as the Mac.</td></tr>
-<tr><td>This Mac has 3.1 GB free; a take needs about 9 GB.</td><td>Free some space: Library › Storage › Clear system data, or compact old scans.</td></tr>
-<tr><td>This scan was exported for printing and is locked.</td><td>Re-open it for changes (the banner above the stages, or the Library) if you mean to change it.</td></tr>
+<tr><td>This Mac has 3.1 GB free; a take needs about 9 GB.</td><td>Free some space: Settings › Storage › Open the Library, then Clear system data, or compact old scans.</td></tr>
+<tr><td>This scan was exported for printing and is locked.</td><td>Re-open it for changes (the banner above the stages) if you mean to change it.</td></tr>
 <tr><td>Phone B is hot.</td><td>Take it out of its case, keep it on its charger, and give it a few minutes.</td></tr>
 <tr><td>Phone A is at 15%.</td><td>Plug it in. LiDAR recording drains the battery quickly.</td></tr>
 <tr><td>Snapshot s04 disagrees with the others.</td><td>The castle probably moved during that snapshot. Open Calibration details and press Drop next to it.</td></tr>
-<tr><td>No empty-room recording for this calibration.</td><td>Record it on the Rig page before the subject steps on.</td></tr>
-<tr><td>Phone A moved since calibration.</td><td>Its picture shifted against the room. Tighten its stand, then calibrate again on the Rig page.</td></tr>
+<tr><td>Empty room: none for this calibration.</td><td>Keep the turntable clear for a few seconds with the recording page open; Studio records it by itself.</td></tr>
+<tr><td>Phone A: moved since calibration.</td><td>Its picture shifted against the room. Tighten its stand, then calibrate again on the Calibration page. New scans stay greyed out until you do.</td></tr>
 </table></div>
-<figure class="fig"><img src="/img/guide/moved.webp" width="1200" height="750" alt="Phone A's view labelled phone moved; Capture says set up the rig first, with Open Rig">
-<figcaption>A bumped phone: Capture won't start a scan until the rig is calibrated again.</figcaption></figure>
+
 </article>
 </main>
 <footer class="foot"><div class="wrap">
